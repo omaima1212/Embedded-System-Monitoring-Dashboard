@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Monitoring Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">◈</div>
+            <div>
+                <h2>SysMonitor</h2>
+                <span>Performance Center</span>
+            </div>
+        </div>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+            <button class="nav-item active" data-page="overview">
+                <span class="nav-icon">▦</span>
+                <span>Overview</span>
+            </button>
+
+            <button class="nav-item" data-page="windows">
+                <span class="nav-icon">▣</span>
+                <span>Windows Host</span>
+            </button>
+
+            <button class="nav-item" data-page="ubuntu">
+                <span class="nav-icon">▧</span>
+                <span>Ubuntu / WSL</span>
+            </button>
+
+            <button class="nav-item" data-page="history">
+                <span class="nav-icon">◷</span>
+                <span>Historical Data</span>
+            </button>
+
+            <button class="nav-item" data-page="processes">
+                <span class="nav-icon">☷</span>
+                <span>Processes</span>
+            </button>
+
+            <button class="nav-item" data-page="arm">
+                <span class="nav-icon">▣</span>
+                <span>QEMU / ARM</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="connection-indicator">
+                <span class="connection-dot"></span>
+                <div>
+                    <strong>Monitoring System</strong>
+                    <small>Live monitoring enabled</small>
+                </div>
+            </div>
+            <div class="sidebar-version">SYSTEM MONITOR · V1.0</div>
+        </div>
+    </aside>
+
+
+    <!-- MAIN AREA -->
+    <div class="main-area">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">Workspace / <span id="breadcrumb-page">Overview</span></div>
+                <h1 id="page-title">Overview</h1>
+                <p id="page-description">Real-time overview of your system performance.</p>
+            </div>
+
+            <div class="topbar-status">
+                <div class="connection-badge" id="ubuntu-connection">
+                    <span class="connection-dot"></span>
+                    <span>Ubuntu / WSL</span>
+                    <strong id="ubuntu-connection-text">Connecting...</strong>
+                </div>
+
+                <div class="connection-badge" id="windows-connection">
+                    <span class="connection-dot"></span>
+                    <span>Windows Host</span>
+                    <strong id="windows-connection-text">Connecting...</strong>
+                </div>
+
+                <div class="connection-badge" id="arm-connection">
+                    <span class="connection-dot"></span>
+                    <span>QEMU / ARM</span>
+                    <strong id="arm-connection-text">Connecting...</strong>
+                </div>
+            </div>
+        </header>
+
+
+        <main class="content-area">
+
+            <!-- =====================================
+                 OVERVIEW PAGE
+            ====================================== -->
+            <section class="page-view active" id="page-overview">
+
+                <div class="welcome-banner">
+                    <div>
+                        <span class="eyebrow">SYSTEM OVERVIEW</span>
+                        <h2>Your system at a glance</h2>
+                        <p>Monitor system health and performance in real time.</p>
+                    </div>
+                    <div class="welcome-symbol">◈</div>
+                </div>
+
+                <section class="panel">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Monitoring Status</h2>
+                            <p>Connection and data collection status</p>
+                        </div>
+                    </div>
+
+                    <div class="monitoring-grid">
+                        <div class="status-card">
+                            <span class="status-card-label">Monitoring</span>
+                            <strong id="monitoring-indicator">🟢 Active</strong>
+                        </div>
+
+                        <div class="status-card">
+                            <span class="status-card-label">API Connection</span>
+                            <strong id="api-status">Connected</strong>
+                        </div>
+
+                        <div class="status-card">
+                            <span class="status-card-label">Last Update</span>
+                            <strong id="monitoring-last-update">--</strong>
+                        </div>
+
+                        <div class="status-card">
+                            <span class="status-card-label">Refresh Interval</span>
+                            <strong class="status-interval">2 seconds</strong>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Ubuntu System Health</h2>
+                            <p>Current health assessment of your Linux environment</p>
+                        </div>
+                    </div>
+
+                    <div id="overall-health" class="overall-health">
+                        <span id="overall-health-icon">✓</span>
+                        <strong id="overall-health-text">System Healthy</strong>
+                    </div>
+
+                    <div id="system-alerts">
+                        <p>Checking system health...</p>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="section-heading">
+                        <div>
+                            <h2>System Uptime</h2>
+                            <p>Time since the Ubuntu environment was started</p>
+                        </div>
+                    </div>
+
+                    <div class="uptime-card">
+                        <span class="metric-icon">◷</span>
+                        <div>
+                            <span class="metric-label">Current uptime</span>
+                            <strong id="uptime-value">Loading...</strong>
+                        </div>
+                    </div>
+                </section>
+
+            </section>
+
+
+            <!-- =====================================
+                 WINDOWS PAGE
+            ====================================== -->
+            <section class="page-view" id="page-windows">
+
+                <div class="page-intro">
+                    <span class="eyebrow">HOST MONITORING</span>
+                    <h2>Windows Host Performance</h2>
+                    <p>Physical laptop resource usage and network activity.</p>
+                </div>
+
+                <section class="panel windows-monitoring">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Windows System Health</h2>
+                            <p class="windows-subtitle">Physical Windows laptop monitoring</p>
+                        </div>
+                        <span class="live-badge">● LIVE</span>
+                    </div>
+
+                    <div id="windows-overall-health" class="overall-health">
+                        <span id="windows-health-icon">✓</span>
+                        <strong id="windows-health-text">Windows System Healthy</strong>
+                    </div>
+
+                    <div id="windows-alerts"></div>
+
+                    <div class="metrics-grid windows-metrics-grid">
+
+                        <div class="card metric-card">
+                            <div class="card-heading">
+                                <h3>CPU Usage</h3>
+                                <span class="metric-icon">⌁</span>
+                            </div>
+                            <p id="windows-cpu">--%</p>
+                            <span class="metric-description">Processor utilization</span>
+                        </div>
+
+                        <div class="card metric-card">
+                            <div class="card-heading">
+                                <h3>Memory Usage</h3>
+                                <span class="metric-icon">▤</span>
+                            </div>
+                            <p id="windows-ram">--%</p>
+                            <div id="windows-ram-details" class="metric-details"></div>
+                        </div>
+
+                        <div class="card metric-card">
+                            <div class="card-heading">
+                                <h3>Disk Usage</h3>
+                                <span class="metric-icon">▣</span>
+                            </div>
+                            <p id="windows-disk">--%</p>
+                            <div id="windows-disk-details" class="metric-details"></div>
+                        </div>
+
+                        <div class="card metric-card">
+                            <div class="card-heading">
+                                <h3>Download Speed</h3>
+                                <span class="metric-icon">↓</span>
+                            </div>
+                            <p id="windows-download">-- Mbps</p>
+                            <span class="metric-description">Current download rate</span>
+                        </div>
+
+                        <div class="card metric-card">
+                            <div class="card-heading">
+                                <h3>Upload Speed</h3>
+                                <span class="metric-icon">↑</span>
+                            </div>
+                            <p id="windows-upload">-- Mbps</p>
+                            <span class="metric-description">Current upload rate</span>
+                        </div>
+
+                        <div class="card metric-card">
+                            <div class="card-heading">
+                                <h3>Total Downloaded</h3>
+                                <span class="metric-icon">⇩</span>
+                            </div>
+                            <p id="windows-total-download">--</p>
+                            <span class="metric-description">Cumulative received data</span>
+                        </div>
+
+                        <div class="card metric-card">
+                            <div class="card-heading">
+                                <h3>Total Uploaded</h3>
+                                <span class="metric-icon">⇧</span>
+                            </div>
+                            <p id="windows-total-upload">--</p>
+                            <span class="metric-description">Cumulative sent data</span>
+                        </div>
+
+                    </div>
+
+                    <p id="windows-timestamp" class="timestamp">Waiting for Windows metrics...</p>
+                </section>
+
+            </section>
+
+
+            <!-- =====================================
+                 UBUNTU PAGE
+            ====================================== -->
+            <section class="page-view" id="page-ubuntu">
+
+                <div class="page-intro">
+                    <span class="eyebrow">LINUX MONITORING</span>
+                    <h2>Ubuntu / WSL Performance</h2>
+                    <p>Detailed resource utilization of your Linux environment.</p>
+                </div>
+
+                <section class="panel">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Ubuntu System Information</h2>
+                            <p>Operating system and hardware information</p>
+                        </div>
+                    </div>
+                    <div id="system-info">Loading system information...</div>
+                </section>
+
+                <section class="metrics-grid ubuntu-metrics-grid">
+
+                    <div class="card metric-card">
+                        <div class="card-heading">
+                            <h3>CPU Usage</h3>
+                            <span class="metric-icon">⌁</span>
+                        </div>
+                        <p id="cpu-value">--%</p>
+
+                        <div class="cpu-details">
+                            <div>
+                                <span>Physical Cores</span>
+                                <strong id="physical-cores">--</strong>
+                            </div>
+                            <div>
+                                <span>Logical Cores</span>
+                                <strong id="logical-cores">--</strong>
+                            </div>
+                            <div>
+                                <span>Frequency</span>
+                                <strong id="cpu-frequency">--</strong>
+                            </div>
+                        </div>
+
+                        <h4>Per-Core Usage</h4>
+                        <div id="per-core-container"></div>
+
+                        <div class="chart-container">
+                            <canvas id="cpu-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card metric-card">
+                        <div class="card-heading">
+                            <h3>Memory Usage</h3>
+                            <span class="metric-icon">▤</span>
+                        </div>
+                        <p id="memory-value">--%</p>
+
+                        <div class="metric-details">
+                            <div><span>Total</span><strong id="memory-total">--</strong></div>
+                            <div><span>Used</span><strong id="memory-used">--</strong></div>
+                            <div><span>Available</span><strong id="memory-available">--</strong></div>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="memory-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card metric-card">
+                        <div class="card-heading">
+                            <h3>Disk Usage</h3>
+                            <span class="metric-icon">▣</span>
+                        </div>
+                        <p id="disk-value">--%</p>
+
+                        <div class="disk-details">
+                            <div><span>Total</span><strong id="disk-total">--</strong></div>
+                            <div><span>Used</span><strong id="disk-used">--</strong></div>
+                            <div><span>Free</span><strong id="disk-free">--</strong></div>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="disk-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card metric-card">
+                        <div class="card-heading">
+                            <h3>Network Activity</h3>
+                            <span class="metric-icon">⇄</span>
+                        </div>
+                        <p id="network-value">Loading...</p>
+                        <p id="network-alert">Network status: Normal</p>
+
+                        <div class="chart-container">
+                            <canvas id="network-chart"></canvas>
+                        </div>
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- =====================================
+                 QEMU / ARM PAGE
+            ====================================== -->
+            <section class="page-view" id="page-arm">
+
+                <div class="page-intro">
+                    <span class="eyebrow">EMBEDDED LINUX MONITORING</span>
+                    <h2>QEMU / ARM Performance</h2>
+                    <p>Live monitoring of the emulated Buildroot ARM Linux system.</p>
+                </div>
+
+                <section class="panel">
+                    <div class="section-heading">
+                        <div>
+                            <h2>ARM System Information</h2>
+                            <p>Buildroot operating system and emulated hardware information</p>
+                        </div>
+                    </div>
+                    <div id="arm-system-info">Waiting for ARM system information...</div>
+                </section>
+
+                <!-- ARM SYSTEM HEALTH -->
+                <section class="panel">
+                    <div class="section-heading">
+                        <div>
+                            <h2>ARM System Health</h2>
+                            <p>Real-time health assessment of the emulated Buildroot system</p>
+                        </div>
+                        <span class="live-badge">● LIVE</span>
+                    </div>
+
+                    <div id="arm-overall-health" class="overall-health">
+                        <span id="arm-health-icon">✓</span>
+                        <strong id="arm-health-text">ARM System Healthy</strong>
+                    </div>
+
+                    <div id="arm-health-cards" class="arm-health-grid">
+                        <p>Checking ARM system health...</p>
+                    </div>
+                </section>
+
+                <section class="metrics-grid arm-metrics-grid">
+
+                    <div class="card metric-card">
+                        <div class="card-heading">
+                            <h3>CPU Usage</h3>
+                            <span class="metric-icon">⌁</span>
+                        </div>
+                        <p id="arm-cpu-value">--%</p>
+                        <div class="metric-details">
+                            <div><span>Architecture</span><strong id="arm-cpu-architecture">--</strong></div>
+                            <div><span>Processor</span><strong id="arm-cpu-model">--</strong></div>
+                            <div><span>Status</span><strong id="arm-cpu-status">Waiting</strong></div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="arm-cpu-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card metric-card">
+                        <div class="card-heading">
+                            <h3>Memory Usage</h3>
+                            <span class="metric-icon">▤</span>
+                        </div>
+                        <p id="arm-memory-value">--%</p>
+                        <div class="metric-details">
+                            <div><span>Total</span><strong id="arm-memory-total">--</strong></div>
+                            <div><span>Used</span><strong id="arm-memory-used">--</strong></div>
+                            <div><span>Available</span><strong id="arm-memory-available">--</strong></div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="arm-memory-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card metric-card">
+                        <div class="card-heading">
+                            <h3>Disk Usage</h3>
+                            <span class="metric-icon">▣</span>
+                        </div>
+                        <p id="arm-disk-value">--%</p>
+                        <div class="metric-details">
+                            <div><span>Total</span><strong id="arm-disk-total">--</strong></div>
+                            <div><span>Used</span><strong id="arm-disk-used">--</strong></div>
+                            <div><span>Free</span><strong id="arm-disk-free">--</strong></div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="arm-disk-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card metric-card">
+                        <div class="card-heading">
+                            <h3>Network Activity</h3>
+                            <span class="metric-icon">⇄</span>
+                        </div>
+                        <p id="arm-network-value">Waiting for network data...</p>
+                        <div class="metric-details">
+                            <div><span>Received</span><strong id="arm-network-received">--</strong></div>
+                            <div><span>Sent</span><strong id="arm-network-sent">--</strong></div>
+                            <div><span>Interface</span><strong id="arm-network-interface">eth0</strong></div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="arm-network-chart"></canvas>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- ARM PROCESS MONITORING -->
+                <section class="panel arm-process-panel">
+                    <div class="section-heading">
+                        <div>
+                            <h2>ARM Process Monitoring</h2>
+                            <p>Live processes running inside the emulated Buildroot system</p>
+                        </div>
+                        <span class="live-badge">● LIVE</span>
+                    </div>
+
+                    <div class="arm-process-toolbar">
+                        <div class="arm-process-count">
+                            <strong id="arm-process-count">--</strong>
+                            <span>Active processes detected</span>
+                        </div>
+
+                        <input
+                            type="text"
+                            id="arm-process-search"
+                            placeholder="Search by process name or PID..."
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <p id="arm-process-status" class="history-status">
+                        Waiting for ARM process information...
+                    </p>
+
+                    <div class="table-wrapper">
+                        <table class="arm-process-table">
+                            <thead>
+                                <tr>
+                                    <th>PID</th>
+                                    <th>Process Name</th>
+                                    <th>CPU Usage</th>
+                                    <th>Memory Usage</th>
+                                    <th>State</th>
+                                </tr>
+                            </thead>
+                            <tbody id="arm-process-table-body">
+                                <tr>
+                                    <td colspan="5">Loading ARM processes...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- ARM HISTORICAL PERFORMANCE -->
+                <section class="panel historical-monitoring">
+                    <div class="section-heading">
+                        <div>
+                            <h2>ARM Historical Data</h2>
+                            <p>Historical performance of the emulated Buildroot system</p>
+                        </div>
+
+                        <div class="history-controls">
+                            <select id="arm-history-range">
+                                <option value="5">Last 5 minutes</option>
+                                <option value="15">Last 15 minutes</option>
+                                <option value="60" selected>Last 1 hour</option>
+                                <option value="360">Last 6 hours</option>
+                                <option value="1440">Last 24 hours</option>
+                            </select>
+                            <button id="refresh-arm-history" class="action-button">
+                                ↻ Refresh
+                            </button>
+                        </div>
+                    </div>
+
+                    <p id="arm-history-status" class="history-status">
+                        Loading ARM historical data...
+                    </p>
+
+                    <div class="history-chart-grid">
+                        <div class="card chart-card">
+                            <h3>ARM CPU History</h3>
+                            <div class="chart-container">
+                                <canvas id="arm-history-cpu-chart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="card chart-card">
+                            <h3>ARM Memory History</h3>
+                            <div class="chart-container">
+                                <canvas id="arm-history-memory-chart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="card chart-card">
+                            <h3>ARM Disk History</h3>
+                            <div class="chart-container">
+                                <canvas id="arm-history-disk-chart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="card chart-card">
+                            <h3>ARM Network History</h3>
+                            <div class="chart-container">
+                                <canvas id="arm-history-network-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="uptime-card">
+                    <span class="metric-icon">◷</span>
+                    <div>
+                        <span class="metric-description">ARM System Uptime</span>
+                        <strong id="arm-uptime-value">Waiting...</strong>
+                    </div>
+                </section>
+
+                <p id="arm-timestamp" class="timestamp">Waiting for ARM metrics...</p>
+
+            </section>
+
+
+            <!-- =====================================
+                 HISTORY PAGE
+            ====================================== -->
+            <section class="page-view" id="page-history">
+
+                <div class="page-intro">
+                    <span class="eyebrow">PERFORMANCE ANALYTICS</span>
+                    <h2>Historical Monitoring</h2>
+                    <p>Explore resource usage trends and network activity over time.</p>
+                </div>
+
+                <section class="panel historical-monitoring">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Ubuntu Historical Data</h2>
+                            <p>Historical performance of the Linux environment</p>
+                        </div>
+
+                        <div class="history-controls">
+                            <select id="history-range">
+                                <option value="5">Last 5 minutes</option>
+                                <option value="15">Last 15 minutes</option>
+                                <option value="60" selected>Last 1 hour</option>
+                                <option value="360">Last 6 hours</option>
+                                <option value="1440">Last 24 hours</option>
+                            </select>
+                            <button id="refresh-history" class="action-button">↻ Refresh</button>
+                            <button id="export-history" class="action-button primary-button">↓ Export CSV</button>
+                        </div>
+                    </div>
+
+                    <p id="history-status" class="history-status">Loading historical data...</p>
+
+                    <div class="history-stats-grid">
+                        <div class="card"><span>Average CPU</span><strong id="avg-cpu">--</strong></div>
+                        <div class="card"><span>Maximum CPU</span><strong id="max-cpu">--</strong></div>
+                        <div class="card"><span>Average Memory</span><strong id="avg-memory">--</strong></div>
+                        <div class="card"><span>Maximum Memory</span><strong id="max-memory">--</strong></div>
+                        <div class="card"><span>Average Disk</span><strong id="avg-disk">--</strong></div>
+                        <div class="card"><span>Maximum Disk</span><strong id="max-disk">--</strong></div>
+                        <div class="card"><span>Average Download</span><strong id="avg-download">--</strong></div>
+                        <div class="card"><span>Maximum Download</span><strong id="max-download">--</strong></div>
+                        <div class="card"><span>Average Upload</span><strong id="avg-upload">--</strong></div>
+                        <div class="card"><span>Maximum Upload</span><strong id="max-upload">--</strong></div>
+                        <div class="card"><span>Total Download</span><strong id="total-download">--</strong></div>
+                        <div class="card"><span>Total Upload</span><strong id="total-upload">--</strong></div>
+                        <div class="card"><span>Network Status</span><strong id="network-status">--</strong></div>
+                        <div class="card"><span>Measurements</span><strong id="history-count">--</strong></div>
+                    </div>
+
+                    <div class="history-chart-grid">
+                        <div class="card chart-card">
+                            <h3>CPU Usage History</h3>
+                            <div class="chart-container"><canvas id="history-cpu-chart"></canvas></div>
+                        </div>
+                        <div class="card chart-card">
+                            <h3>Memory Usage History</h3>
+                            <div class="chart-container"><canvas id="history-memory-chart"></canvas></div>
+                        </div>
+                        <div class="card chart-card">
+                            <h3>Disk Usage History</h3>
+                            <div class="chart-container"><canvas id="history-disk-chart"></canvas></div>
+                        </div>
+                        <div class="card chart-card">
+                            <h3>Network Activity History</h3>
+                            <div class="chart-container"><canvas id="history-network-chart"></canvas></div>
+                        </div>
+                    </div>
+                </section>
+
+
+                <section class="panel historical-monitoring">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Windows Historical Data</h2>
+                            <p>Historical performance of the physical laptop</p>
+                        </div>
+
+                        <div class="history-controls">
+                            <select id="windows-history-range">
+                                <option value="5">Last 5 minutes</option>
+                                <option value="15">Last 15 minutes</option>
+                                <option value="60" selected>Last 1 hour</option>
+                                <option value="360">Last 6 hours</option>
+                                <option value="1440">Last 24 hours</option>
+                            </select>
+                            <button id="refresh-windows-history" class="action-button">↻ Refresh</button>
+                        </div>
+                    </div>
+
+                    <p id="windows-history-status" class="history-status">Loading Windows historical data...</p>
+
+                    <div class="history-chart-grid">
+                        <div class="card chart-card">
+                            <h3>Windows CPU History</h3>
+                            <div class="chart-container"><canvas id="windows-history-cpu-chart"></canvas></div>
+                        </div>
+                        <div class="card chart-card">
+                            <h3>Windows Memory History</h3>
+                            <div class="chart-container"><canvas id="windows-history-memory-chart"></canvas></div>
+                        </div>
+                        <div class="card chart-card">
+                            <h3>Windows Disk History</h3>
+                            <div class="chart-container"><canvas id="windows-history-disk-chart"></canvas></div>
+                        </div>
+                        <div class="card chart-card">
+                            <h3>Windows Network History</h3>
+                            <div class="chart-container"><canvas id="windows-history-network-chart"></canvas></div>
+                        </div>
+                    </div>
+                </section>
+
+            </section>
+
+
+            <!-- =====================================
+                 PROCESSES PAGE
+            ====================================== -->
+            <section class="page-view" id="page-processes">
+
+                <div class="page-intro">
+                    <span class="eyebrow">PROCESS ANALYSIS</span>
+                    <h2>Process Monitoring</h2>
+                    <p>Identify processes consuming the most system resources.</p>
+                </div>
+
+                <section class="process-monitoring">
+                    <div class="process-tables">
+
+                        <div class="process-table-container">
+                            <div class="section-heading">
+                                <div>
+                                    <h2>Top CPU Processes</h2>
+                                    <p>Processes with the highest CPU usage</p>
+                                </div>
+                            </div>
+
+                            <div class="table-wrapper">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Process</th>
+                                            <th>PID</th>
+                                            <th>CPU Usage</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="top-cpu-processes">
+                                        <tr><td colspan="3">Loading processes...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="process-table-container">
+                            <div class="section-heading">
+                                <div>
+                                    <h2>Top Memory Processes</h2>
+                                    <p>Processes consuming the most memory</p>
+                                </div>
+                            </div>
+
+                            <div class="table-wrapper">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Process</th>
+                                            <th>PID</th>
+                                            <th>Memory Usage</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="top-memory-processes">
+                                        <tr><td colspan="3">Loading processes...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+            </section>
+
+        </main>
+
+
+        <!-- FOOTER -->
+        <footer class="app-footer">
+            <span>SysMonitor · System Performance Dashboard</span>
+            <span id="last-update">Waiting for metrics...</span>
+        </footer>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
