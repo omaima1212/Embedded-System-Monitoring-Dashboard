@@ -513,53 +513,49 @@ The Windows collector also runs continuously, collecting measurements every 2 se
 
 ### Overview
 
-![Dashboard overview](screenshots/07-overview-performance.png)
+![Dashboard overview](screenshots/overview/dashboard.png)
 
-### System Health and Live Monitoring
-
-![System overview and health](screenshots/02-overview-system-health.png)
-
-![Ubuntu / WSL system metrics](screenshots/06-ubuntu-wsl-system.png)
-
-![Windows host critical state](screenshots/03-windows-critical-state.png)
+![System overview and health](screenshots/overview/system-health.png)
 
 ### Windows Host
 
-![Windows host performance](screenshots/14-windows-history.png)
+![Windows host system health](screenshots/windows-host/system-health.png)
+
+![Windows host resource metrics](screenshots/windows-host/resource-metrics.png)
 
 ### Ubuntu / WSL
 
-![Ubuntu / WSL detailed metrics](screenshots/06-ubuntu-wsl-system.png)
+![Ubuntu / WSL system information](screenshots/ubuntu-wsl/system-information.png)
 
-![Ubuntu and QEMU terminal activity](screenshots/16-ubuntu-wsl-qemu-terminal.png)
+![Ubuntu / WSL CPU and memory details](screenshots/ubuntu-wsl/cpu-memory-details.png)
+
+![Ubuntu / WSL disk and network charts](screenshots/ubuntu-wsl/disk-network-charts.png)
 
 ### Historical Data
 
-![Ubuntu historical monitoring](screenshots/12-ubuntu-historical-data.png)
+![Ubuntu historical monitoring summary](screenshots/historical-data/ubuntu-summary.png)
 
-![Historical CPU, memory, disk, and network charts](screenshots/13-historical-charts.png)
+![Ubuntu historical charts](screenshots/historical-data/ubuntu-charts.png)
 
-![ARM historical monitoring](screenshots/11-arm-historical-data.png)
+![Windows historical charts](screenshots/historical-data/windows-charts.png)
 
-![ARM history charts](screenshots/05-arm-history.png)
+![ARM historical charts](screenshots/historical-data/arm-history.png)
 
 ### Process Monitoring
 
-![Top process monitoring](screenshots/15-process-monitoring.png)
+![Top processes](screenshots/processes/top-processes.png)
 
-![ARM process monitoring](screenshots/10-arm-process-monitoring.png)
+![ARM process monitoring](screenshots/processes/arm-processes.png)
 
 ### QEMU / ARM
 
-![ARM live system metrics](screenshots/08-arm-live-metrics.png)
+![ARM system health](screenshots/qemu-arm/system-health.png)
 
-![ARM performance monitoring](screenshots/09-arm-performance.png)
-
-![ARM process activity](screenshots/01-arm-processes.png)
+![ARM performance charts](screenshots/qemu-arm/performance-charts.png)
 
 ### Buildroot and QEMU Boot
 
-![Buildroot ARM system boot](screenshots/04-buildroot-boot.png)
+![QEMU and backend terminal activity](screenshots/setup/qemu-and-backend-terminal.png)
 
 
 ## 15. Future Improvements
