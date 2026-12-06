@@ -511,16 +511,55 @@ The Windows collector also runs continuously, collecting measurements every 2 se
 
 ## 13. Screenshots
 
-Dashboard screenshots can be added to the `screenshots/` directory.
+### Overview
 
-Suggested screenshots:
+![Dashboard overview](screenshots/07-overview-performance.png)
 
-- `overview.png` — Main dashboard.
-- `windows-host.png` — Windows monitoring.
-- `ubuntu-wsl.png` — Ubuntu / WSL monitoring.
-- `historical-data.png` — Historical charts.
-- `processes.png` — Process monitoring.
-- `qemu-arm.png` — ARM monitoring.
+### System Health and Live Monitoring
+
+![System overview and health](screenshots/02-overview-system-health.png)
+
+![Ubuntu / WSL system metrics](screenshots/06-ubuntu-wsl-system.png)
+
+![Windows host critical state](screenshots/03-windows-critical-state.png)
+
+### Windows Host
+
+![Windows host performance](screenshots/14-windows-history.png)
+
+### Ubuntu / WSL
+
+![Ubuntu / WSL detailed metrics](screenshots/06-ubuntu-wsl-system.png)
+
+![Ubuntu and QEMU terminal activity](screenshots/16-ubuntu-wsl-qemu-terminal.png)
+
+### Historical Data
+
+![Ubuntu historical monitoring](screenshots/12-ubuntu-historical-data.png)
+
+![Historical CPU, memory, disk, and network charts](screenshots/13-historical-charts.png)
+
+![ARM historical monitoring](screenshots/11-arm-historical-data.png)
+
+![ARM history charts](screenshots/05-arm-history.png)
+
+### Process Monitoring
+
+![Top process monitoring](screenshots/15-process-monitoring.png)
+
+![ARM process monitoring](screenshots/10-arm-process-monitoring.png)
+
+### QEMU / ARM
+
+![ARM live system metrics](screenshots/08-arm-live-metrics.png)
+
+![ARM performance monitoring](screenshots/09-arm-performance.png)
+
+![ARM process activity](screenshots/01-arm-processes.png)
+
+### Buildroot and QEMU Boot
+
+![Buildroot ARM system boot](screenshots/04-buildroot-boot.png)
 
 ## 14. Limitations
 
