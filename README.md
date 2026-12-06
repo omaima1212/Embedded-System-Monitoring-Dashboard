@@ -561,14 +561,6 @@ The Windows collector also runs continuously, collecting measurements every 2 se
 
 ![Buildroot ARM system boot](screenshots/04-buildroot-boot.png)
 
-## 14. Limitations
-
-- ARM monitoring requires the QEMU virtual machine to be running.
-- SSH access and authentication must be configured before ARM monitoring can work.
-- Monitoring agents must be deployed again after restarting the QEMU guest because they are stored in `/tmp`.
-- Windows monitoring requires the PowerShell collector to be running.
-- Windows JSON file access must be configured correctly between Windows and WSL.
-- ARM performance measurements represent an emulated environment and do not directly represent physical hardware performance.
 
 ## 15. Future Improvements
 
