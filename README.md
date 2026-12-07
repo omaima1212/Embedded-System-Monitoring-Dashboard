@@ -509,7 +509,11 @@ The frontend periodically requests updated information from the backend.
 
 The Windows collector also runs continuously, collecting measurements every 2 seconds.
 
-## 13. Screenshots
+## 13. Video Demo
+
+[Watch the project demo](Embedded_System_Monitoring_Dashboard_Demo.mp4)
+
+## 14. Screenshots
 
 ### Overview
 
@@ -577,4 +581,4 @@ Possible future developments include:
 
 GitHub: [@omaima1212](https://github.com/omaima1212)
 
-Repository: [Embedded-System-Monitoring-Dashboard](https://github.com/omaima1212/Embedded-System-Monitoring-Dashboard)
+
