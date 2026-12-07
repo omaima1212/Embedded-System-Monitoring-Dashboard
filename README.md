@@ -1,8 +1,46 @@
-# Embedded System Monitoring Dashboard
+<div align="center">
 
-A multi-platform system monitoring dashboard that collects, visualizes, and stores performance metrics from **Windows, Ubuntu/WSL, and an emulated ARM Embedded Linux system running in QEMU**.
+<h1>Embedded System Monitoring Dashboard</h1>
 
-The project combines Python, Flask, SQLite, PowerShell, Buildroot, and QEMU to provide centralized monitoring through a web-based dashboard.
+<p>A multi-platform system monitoring dashboard that collects, visualizes, and stores performance metrics from <strong>Windows, Ubuntu/WSL, and an emulated ARM Embedded Linux system running in QEMU</strong>.</p>
+
+<p>The project combines Python, Flask, SQLite, PowerShell, Buildroot, and QEMU to provide centralized monitoring through a web-based dashboard.</p>
+
+<p>
+  <a href="Embedded_System_Monitoring_Dashboard_Demo.mp4"><strong>Watch the demo</strong></a>
+  &nbsp;·&nbsp;
+  <a href="#9-arm-embedded-linux-setup"><strong>Build the ARM image</strong></a>
+  &nbsp;·&nbsp;
+  <a href="#14-screenshots"><strong>Browse screenshots</strong></a>
+</p>
+
+<img src="screenshots/overview/dashboard.png" alt="Embedded System Monitoring Dashboard overview" width="850">
+
+</div>
+
+---
+
+<details>
+<summary><strong>Contents</strong></summary>
+
+- [Project Overview](#1-project-overview)
+- [Main Features](#2-main-features)
+- [System Architecture](#3-system-architecture)
+- [Technologies Used](#4-technologies-used)
+- [Repository Structure](#5-repository-structure)
+- [Installation and Setup](#6-installation-and-setup)
+- [Windows Monitoring Setup](#7-windows-monitoring-setup)
+- [Ubuntu / WSL Backend Setup](#8-ubuntu--wsl-backend-setup)
+- [ARM Embedded Linux Setup](#9-arm-embedded-linux-setup)
+- [REST API Endpoints](#10-rest-api-endpoints)
+- [Database Structure](#11-database-structure)
+- [Monitoring Update Intervals](#12-monitoring-update-intervals)
+- [Video Demo](#13-video-demo)
+- [Screenshots](#14-screenshots)
+- [Future Improvements](#15-future-improvements)
+- [Author](#author)
+
+</details>
 
 ---
 
@@ -330,6 +368,15 @@ The ARM environment is emulated using QEMU and configured with Buildroot.
 | SSH Server | Dropbear |
 | Python | Python 3 |
 
+```mermaid
+flowchart LR
+    CONFIG["Buildroot config"] --> BUILD["Build image with make"]
+    BUILD --> OUTPUT["Kernel + DTB + root filesystem"]
+    OUTPUT --> QEMU["Boot with QEMU"]
+    QEMU --> SSH["Connect over SSH"]
+    SSH --> AGENTS["Deploy monitoring agents"]
+```
+
 ### Step 1: Configure Buildroot
 
 Download and extract Buildroot 2025.02.10 from the official Buildroot project.
@@ -392,6 +439,10 @@ qemu-system-arm \
  -net user,hostfwd=tcp::2222-:22 \
  -nographic
 ```
+
+### Buildroot and QEMU Boot
+
+![QEMU and backend terminal activity](screenshots/setup/qemu-and-backend-terminal.png)
 
 The command configures SSH port forwarding:
 
@@ -517,8 +568,6 @@ The Windows collector also runs continuously, collecting measurements every 2 se
 
 ### Overview
 
-![Dashboard overview](screenshots/overview/dashboard.png)
-
 ![System overview and health](screenshots/overview/system-health.png)
 
 ### Windows Host
@@ -557,11 +606,6 @@ The Windows collector also runs continuously, collecting measurements every 2 se
 
 ![ARM performance charts](screenshots/qemu-arm/performance-charts.png)
 
-### Buildroot and QEMU Boot
-
-![QEMU and backend terminal activity](screenshots/setup/qemu-and-backend-terminal.png)
-
-
 ## 15. Future Improvements
 
 Possible future developments include:
@@ -581,4 +625,5 @@ Possible future developments include:
 
 GitHub: [@omaima1212](https://github.com/omaima1212)
 
+LinkedIn: [Oumaima Cherieg Mednini](https://www.linkedin.com/in/oumaima-cherieg-mednini-79a46421b/)
 
